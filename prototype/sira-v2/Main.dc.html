@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sira v2 console</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C0C0E}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #6EF2B0;outline-offset:2px}
+.row:hover{background:#1B1B20!important}
+.flow{stroke-dasharray:3 9;animation:dash 1.1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.live{animation:pulse 1.6s ease-in-out infinite}
+</style>
+</helmet>
+<div style="min-height:1200px;background:#0C0C0E;color:#F2EFE9;font-family:'Inter Tight',system-ui,sans-serif;display:flex;flex-direction:column">
+
+<header style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px;padding:18px 36px;border-bottom:1px solid #26262C">
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:34px;line-height:1">Sira</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:{{accent}};border:1px solid #2F3A34;border-radius:6px;padding:2px 6px">v2</span></div>
+<nav aria-label="Sections" style="display:flex;flex-wrap:wrap;gap:26px;font-size:14px">
+<button style="background:none;border:0;border-bottom:2px solid {{accent}};color:#F2EFE9;padding:6px 0;font-size:14px;font-weight:500">Triage</button>
+<button style="background:none;border:0;border-bottom:2px solid transparent;color:#9A97A0;padding:6px 0;font-size:14px">Attack map</button>
+<button style="background:none;border:0;border-bottom:2px solid transparent;color:#9A97A0;padding:6px 0;font-size:14px">Honeypot</button>
+<button style="background:none;border:0;border-bottom:2px solid transparent;color:#9A97A0;padding:6px 0;font-size:14px">Reports</button>
+</nav>
+<label style="flex:1 1 260px;max-width:460px;margin-left:auto;display:flex;align-items:center;gap:10px;background:#141417;border:1px solid #26262C;border-radius:12px;padding:0 14px;min-height:44px">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="#9A97A0" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="#9A97A0" stroke-width="1.5" stroke-linecap="round"/></svg>
+<input aria-label="Search alerts" placeholder="Search alerts, IPs, techniques" value="{{q}}" onInput="{{filter}}" style="flex:1;min-width:0;background:none;border:0;color:#F2EFE9;font-size:14px;font-family:inherit;padding:12px 0">
+<span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9A97A0;border:1px solid #33333A;border-radius:6px;padding:2px 6px">⌘K</span>
+</label>
+<div style="display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#C9C6CE"><span class="live" style="width:8px;height:8px;border-radius:50%;background:{{accent}}"></span>live · 60 ev/min</div>
+</header>
+
+<section style="display:flex;flex-wrap:wrap;gap:28px 56px;align-items:flex-end;padding:44px 36px 28px">
+<div style="flex:1 1 520px;min-width:0">
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9A97A0">Tuesday 15 December · 02:31 NZDT</div>
+<h1 style="margin:14px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:64px;line-height:1.02;letter-spacing:-.01em">Three things need you.<br><em style="color:{{accent}}">Everything else is handled.</em></h1>
+<p style="margin:18px 0 0;max-width:560px;font-size:16px;line-height:1.55;color:#B4B1BA">Sira read 1,284 events in the last hour, grouped them into 6 cases and closed the noise. A 0.6B model runs on this machine, so nothing leaves it.</p>
+</div>
+<div style="flex:1 1 380px;display:flex;flex-wrap:wrap;gap:0 40px;justify-content:flex-start">
+<div style="padding:6px 0"><div style="font-family:'Instrument Serif',serif;font-size:60px;line-height:1">38<span style="font-size:28px;color:#9A97A0">s</span></div><div style="font-size:12.5px;color:#9A97A0;margin-top:6px">mean time to triage</div></div>
+<div style="padding:6px 0"><div style="font-family:'Instrument Serif',serif;font-size:60px;line-height:1">99.5<span style="font-size:28px;color:#9A97A0">%</span></div><div style="font-size:12.5px;color:#9A97A0;margin-top:6px">noise filtered out</div></div>
+<div style="padding:6px 0"><div style="font-family:'Instrument Serif',serif;font-size:60px;line-height:1">$0</div><div style="font-size:12.5px;color:#9A97A0;margin-top:6px">monthly hosting</div></div>
+</div>
+</section>
+
+<section aria-label="Attack flow" style="margin:0 36px;background:#141417;border:1px solid #26262C;border-radius:18px;padding:20px 24px 12px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline">
+<h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:26px">Attack flow <span style="color:#9A97A0;font-size:18px">· last 60 minutes</span></h2>
+<div style="display:flex;gap:16px;font-size:12px;color:#B4B1BA"><span><span style="color:#FF6B3D">■</span> Critical</span><span><span style="color:#FFB84D">■</span> High</span><span><span style="color:#8AB4FF">■</span> Medium</span><span><span style="color:#A6A3AD">■</span> Low</span></div>
+</div>
+<div style="overflow-x:auto"><svg viewBox="0 0 1000 300" role="img" aria-label="Attack flow from source IPs through sensors to ATT&amp;CK tactics" style="width:100%;min-width:760px;display:block">
+<sc-for list="{{segs}}" as="s" hint-placeholder-count="12"><path d="{{s.d}}" fill="none" stroke="{{s.c}}" stroke-width="{{s.w}}" stroke-opacity="{{s.o}}" class="{{s.k}}"/></sc-for>
+<sc-for list="{{dots}}" as="p" hint-placeholder-count="2"><circle r="5" fill="#F2EFE9"><animateMotion dur="2.6s" repeatCount="indefinite" path="{{p.d}}"/></circle></sc-for>
+<sc-for list="{{nodes}}" as="n" hint-placeholder-count="11"><g><rect x="{{n.x}}" y="{{n.y}}" width="{{n.w}}" height="40" rx="10" fill="#1B1B20" stroke="{{n.b}}"/><text x="{{n.tx}}" y="{{n.ty}}" fill="#F2EFE9" font-family="JetBrains Mono" font-size="12" text-anchor="{{n.a}}">{{n.l}}</text><text x="{{n.tx}}" y="{{n.sy}}" fill="#9A97A0" font-family="JetBrains Mono" font-size="10" text-anchor="{{n.a}}">{{n.s}}</text></g></sc-for>
+</svg></div>
+</section>
+
+<main style="display:flex;flex-wrap:wrap;gap:16px;padding:16px 36px 24px;align-items:flex-start">
+
+<section aria-label="Alert queue" style="flex:1 1 330px;min-width:0;background:#141417;border:1px solid #26262C;border-radius:18px;overflow:hidden">
+<div style="padding:18px 20px 12px;display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:26px">Queue</h2><span style="font-size:12px;color:#9A97A0;font-family:'JetBrains Mono',monospace">{{count}} shown · by risk</span></div>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{alerts}}" as="a" hint-placeholder-count="6">
+<button class="row" onClick="{{a.pick}}" aria-pressed="{{a.selected}}" style="text-align:left;color:#F2EFE9;display:flex;gap:14px;align-items:stretch;padding:0;border:0;border-top:1px solid #26262C;background:{{a.bg}}">
+<span style="width:4px;flex:none;background:{{a.sevFg}}"></span>
+<span style="flex:1;min-width:0;padding:14px 0"><span style="display:block;font-size:14.5px;font-weight:500;line-height:1.35">{{a.title}}</span><span style="display:block;margin-top:6px;font-size:11.5px;color:#9A97A0;font-family:'JetBrains Mono',monospace">{{a.sev}} · {{a.src}} · {{a.ts}}</span></span>
+<span style="flex:none;padding:12px 18px 0 0;font-family:'Instrument Serif',serif;font-size:34px;line-height:1;color:{{a.sevFg}}">{{a.score}}</span>
+</button>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><div style="padding:28px 20px;color:#9A97A0;font-size:14px;border-top:1px solid #26262C">No alerts match that search.</div></sc-if>
+</div>
+</section>
+
+<section aria-label="Case dossier" style="flex:2 1 460px;min-width:0;background:#141417;border:1px solid #26262C;border-radius:18px">
+<div style="padding:24px 28px 22px;border-bottom:1px solid #26262C">
+<div style="display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase"><span style="color:{{cur.sevFg}};border:1px solid {{cur.sevFg}};border-radius:6px;padding:3px 8px">{{cur.sev}}</span><span style="color:#9A97A0">{{cur.id}} · {{cur.tactic}}</span></div>
+<h1 style="margin:14px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:36px;line-height:1.1">{{cur.title}}</h1>
+<div style="margin-top:12px;font-size:13px;color:#9A97A0;font-family:'JetBrains Mono',monospace">{{cur.src}} · {{cur.geo}} → {{cur.dst}}</div>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 20px;margin-top:22px"><div style="font-family:'Instrument Serif',serif;font-size:64px;line-height:.9;color:{{cur.sevFg}}">{{cur.score}}<span style="font-size:22px;color:#9A97A0"> / 100 risk</span></div>
+<div style="display:flex;gap:4px;align-items:flex-end;padding-bottom:6px" role="img" aria-label="Risk gauge"><sc-for list="{{ticks}}" as="t" hint-placeholder-count="20"><span style="width:8px;height:{{t.h}}px;border-radius:2px;background:{{t.bg}}"></span></sc-for></div></div>
+</div>
+<div style="padding:24px 28px;display:flex;flex-direction:column;gap:26px">
+<div style="background:#101A15;border:1px solid #234032;border-radius:14px;padding:18px 20px"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:{{accent}}">Sira's read</div><p style="margin:10px 0 0;font-size:17px;line-height:1.55;color:#F2EFE9">{{cur.verdict}}</p></div>
+<div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9A97A0;margin-bottom:12px">Techniques</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{cur.mitre}}" as="m" hint-placeholder-count="2"><span style="border:1px solid #33333A;border-radius:999px;padding:6px 12px;font-size:12.5px;font-family:'JetBrains Mono',monospace;color:#D5D2DA">{{m}}</span></sc-for></div></div>
+<div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9A97A0;margin-bottom:12px">Evidence</div>
+<div style="display:flex;flex-direction:column;gap:8px"><sc-for list="{{cur.evidence}}" as="e" hint-placeholder-count="3"><div style="display:flex;gap:14px;align-items:baseline;padding:11px 14px;border-radius:10px;border:1px solid {{e.bd}};background:{{e.bg}}"><span style="flex:none;font-family:'JetBrains Mono',monospace;font-size:11px;color:{{accent}}">{{e.id}}</span><span style="flex:none;font-family:'JetBrains Mono',monospace;font-size:12px;color:#9A97A0">{{e.t}}</span><span style="font-size:14px;line-height:1.5;color:#E4E1E8">{{e.x}}</span></div></sc-for></div></div>
+<div><div style="display:flex;flex-wrap:wrap;gap:10px"><sc-for list="{{cur.actions}}" as="x" hint-placeholder-count="3"><button onClick="{{x.run}}" style="background:{{x.bg}};color:{{x.fg}};border:1px solid {{x.bd}};border-radius:12px;padding:0 20px;font-size:14px;font-weight:500;min-height:46px">{{x.label}}</button></sc-for></div>
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><div role="status" style="margin-top:14px;font-size:13px;color:{{accent}};font-family:'JetBrains Mono',monospace">✓ {{toast}}. Waiting for your approval.</div></sc-if></div>
+</div>
+</section>
+
+<section aria-label="Ask Sira" style="flex:1.3 1 370px;min-width:0;background:#141417;border:1px solid #26262C;border-radius:18px;display:flex;flex-direction:column">
+<div style="padding:18px 20px 16px;border-bottom:1px solid #26262C">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:26px">Ask <em>Sira</em></h2><span style="font-size:11.5px;color:{{accent}};font-family:'JetBrains Mono',monospace">on-device · {{ram}} GB RAM</span></div>
+<div role="group" aria-label="Model size" style="display:flex;gap:6px;margin-top:14px;background:#0C0C0E;border:1px solid #26262C;border-radius:12px;padding:4px">
+<sc-for list="{{tiers}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="flex:1;text-align:center;border-radius:9px;padding:8px 6px;color:{{t.fg}};background:{{t.bg}};border:0"><div style="font-size:13px;font-weight:500">{{t.name}}</div><div style="font-size:10.5px;opacity:.7;font-family:'JetBrains Mono',monospace;margin-top:2px">{{t.size}} · {{t.tps}} tok/s</div></button></sc-for>
+</div>
+</div>
+<div style="min-height:300px;max-height:440px;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+<sc-for list="{{msgs}}" as="m" hint-placeholder-count="2">
+<div style="align-self:{{m.align}};max-width:94%;background:{{m.bg}};border:1px solid {{m.bd}};border-radius:14px;padding:12px 15px;font-size:14px;line-height:1.55;white-space:pre-line">{{m.text}}
+<sc-if value="{{m.hasCites}}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span style="font-size:11px;color:#9A97A0;font-family:'JetBrains Mono',monospace">sources</span><sc-for list="{{m.cites}}" as="c" hint-placeholder-count="2"><button onClick="{{c.go}}" style="background:#0C0C0E;color:{{accent}};border:1px solid #2F3A34;border-radius:6px;padding:3px 8px;font-size:11px;font-family:'JetBrains Mono',monospace;min-height:28px">{{c.id}}</button></sc-for></div></sc-if>
+<sc-if value="{{m.hasMeta}}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;font-size:10.5px;color:#9A97A0;font-family:'JetBrains Mono',monospace">{{m.meta}}</div></sc-if></div>
+</sc-for>
+</div>
+<div style="padding:0 20px 12px;display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{prompts}}" as="p" hint-placeholder-count="4"><button onClick="{{p.go}}" style="background:transparent;color:#D5D2DA;border:1px solid #33333A;border-radius:999px;padding:0 14px;font-size:13px;min-height:38px">{{p.label}}</button></sc-for></div>
+<form onSubmit="{{send}}" style="padding:14px 20px 20px;border-top:1px solid #26262C;display:flex;gap:8px">
+<input aria-label="Ask Sira a question" placeholder="Ask about this case…" value="{{draft}}" onInput="{{typing}}" style="flex:1;min-width:0;background:#0C0C0E;border:1px solid #33333A;border-radius:12px;padding:0 16px;min-height:46px;color:#F2EFE9;font-size:14px;font-family:inherit">
+<button type="submit" aria-label="Send" style="background:{{accent}};color:#06180F;border:0;border-radius:12px;padding:0 20px;font-weight:600;font-size:14px;min-height:46px">Send</button>
+</form>
+</section>
+</main>
+
+<footer style="padding:4px 36px 28px;font-size:11.5px;color:#8C8992;font-family:'JetBrains Mono',monospace">Prototype · sample data on documentation IP ranges · Sira's replies are scripted · token speeds are estimates for a 2 vCPU CPU-only host</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#6EF2B0","options":["#6EF2B0","#8AB4FF","#FFB84D","#E9A8FF"]},"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { sel:'A-2041', tier:1, chats:{}, busy:false, draft:'', toast:'', q:'', hl:'' }; this.timer=null; }
+  componentWillUnmount(){ if(this.timer) clearInterval(this.timer); }
+  renderVals() {
+    const accent = this.props.accent ?? '#6EF2B0';
+    const S = { CRITICAL:'#FF6B3D', HIGH:'#FFB84D', MEDIUM:'#8AB4FF', LOW:'#A6A3AD' };
+    const raw = [
+      ['A-2041','CRITICAL',94,'Log4Shell JNDI probe against /api/login','203.0.113.47','RU','honeypot-web-01','02:14','Initial Access',['T1190 Exploit Public-Facing App','T1059 Command Execution'],'Likely a real, automated exploit attempt. The same ${jndi:ldap://…} string arrived in three headers. The honeypot is not vulnerable, but this source hit two other sensors.',[['02:14:08','Request to /api/login with a JNDI string in User-Agent'],['02:14:09','Same payload in X-Api-Version and Referer'],['02:14:31','Outbound LDAP callback attempt blocked by egress rule']],['Block IP at edge','Add Suricata rule','Open case file'],0,0,0],
+      ['A-2038','HIGH',81,'Credential stuffing on /wp-login.php, 412 attempts in 90 s','198.51.100.23','NL','honeypot-web-01','01:58','Credential Access',['T1110.004 Credential Stuffing'],'Real and automated. 412 attempts across 37 usernames, dictionary style. Nothing can log in on a honeypot, so the value is the intelligence, not a compromise.',[['01:58:40','Burst starts at 4.6 requests a second'],['01:59:12','Username list rotates to admin, root, editor'],['02:00:10','Source goes quiet after 412 attempts']],['Block IP at edge','Share IOC feed','Open case file'],1,0,1],
+      ['A-2035','HIGH',77,'IRC C2 beacon from lab host 192.168.56.102','192.168.56.102','LAN','irc.lab.example','01:41','Command and Control',['T1071 Application Layer Protocol'],'Real in the lab and expected: 30 second beacons to an IRC channel match the Metasploitable scenario. In production this would be a confirmed implant.',[['01:41:02','TCP 6667 session opened'],['01:41:32','JOIN #botnet, PING and PONG every 30 s'],['01:44:10','Server sends a PRIVMSG with an encoded command']],['Isolate host','Add Suricata rule','Open case file'],4,1,2],
+      ['A-2029','MEDIUM',63,'Path traversal fetching /.env and /.git/config','203.0.113.9','CN','honeypot-web-01','00:52','Credential Access',['T1083 File Discovery','T1552.001 Credentials In Files'],'Opportunistic scanner hunting for leaked secrets. Common, unsophisticated, nothing exposed. Worth blocking because it shares an ASN with A-2041.',[['00:52:19','GET /.env returns the decoy file'],['00:52:21','GET /.git/config, /backup.zip, /wp-config.php.bak']],['Block IP at edge','Share IOC feed'],2,0,1],
+      ['A-2022','MEDIUM',52,'Horizontal port sweep, 1,024 ports in 11 s','198.51.100.77','US','honeypot-web-01','00:20','Discovery',['T1046 Network Service Discovery'],'Routine internet scanning: one SYN per port and no follow-up. Likely a research scanner.',[['00:20:44','SYN to 1,024 ports'],['00:20:55','Source stops, no payloads sent']],['Add to watchlist'],3,0,3],
+      ['A-2014','LOW',38,'NTLMv1 authentication downgrade observed','192.168.56.103','LAN','smb.lab.example','23:47','Credential Access',['T1557 Adversary-in-the-Middle'],'Expected lab noise from the Kali to Metasploitable scenario. Weak protocol but no sign of relay. Fix it by disabling NTLMv1 on the target.',[['23:47:30','SMB negotiate offers NTLMv1 only']],['Open case file'],4,1,1]
+    ];
+    const hl=this.state.hl, sel=this.state.sel, q=this.state.q.toLowerCase();
+    const mk = (r,i)=>({id:r[0],sev:r[1],score:r[2],title:r[3],src:r[4],geo:r[5],dst:r[6],ts:r[7],tactic:r[8],mitre:r[9],verdict:r[10],raw:r[11],actionNames:r[12],si:r[13],ke:r[14],ti:r[15],i,sevFg:S[r[1]],selected:r[0]===sel,bg:r[0]===sel?'#1B1B20':'transparent',
+      evidence:r[11].map((e,k)=>({id:'E'+(k+1),t:e[0],x:e[1],bg:hl===r[0]+'E'+(k+1)?'#16251D':'transparent',bd:hl===r[0]+'E'+(k+1)?accent:'#26262C'})),
+      pick:()=>this.setState({sel:r[0],toast:'',draft:'',hl:''})});
+    const all = raw.map(mk);
+    const alerts = all.filter(a=>!q||(a.title+a.src+a.id+a.mitre.join(' ')).toLowerCase().includes(q));
+    const cur = all.find(a=>a.id===sel);
+    cur.actions = cur.actionNames.map((n,i)=>({label:n,bg:i===0?accent:'transparent',fg:i===0?'#06180F':'#F2EFE9',bd:i===0?accent:'#3A3A42',run:()=>this.setState({toast:n+' for '+cur.src})}));
+    const T = [['Gemma 270M','0.17 GB',38],['Qwen3 0.6B','0.45 GB',18],['SmolLM2 1.7B','1.0 GB',7]];
+    const tier = T[this.state.tier];
+    const tiers = T.map((t,i)=>({name:t[0],size:t[1],tps:t[2],on:i===this.state.tier,bg:i===this.state.tier?accent:'transparent',fg:i===this.state.tier?'#06180F':'#D5D2DA',pick:()=>this.setState({tier:i})}));
+    const intro={role:'sira',text:'I am watching '+cur.id+'. Ask me to explain it, judge whether it is real, or plan the response.',cites:[],meta:''};
+    const chat = this.state.chats[cur.id] || [intro];
+    const msgs = chat.map(m=>({text:m.text,align:m.role==='you'?'flex-end':'flex-start',bg:m.role==='you'?'#1F1F25':'#101A15',bd:m.role==='you'?'#33333A':'#234032',hasCites:!!(m.cites&&m.cites.length&&!m.live),hasMeta:!!(m.meta&&!m.live),meta:m.meta,cites:(m.cites||[]).map(c=>({id:c,go:()=>this.setState({hl:cur.id+c})}))}));
+    const ask = (qs)=>{
+      if(this.state.busy||!qs.trim()) return;
+      const id=cur.id, tn=tier[0], tps=tier[2], base=this.state.chats[id]||[intro], l=qs.toLowerCase(), n=cur.evidence.length;
+      let a, cites;
+      if(/real|false|legit|sure/.test(l)){ a='VERDICT\n'+cur.verdict.split('. ')[0]+'.\n\nCONFIDENCE '+(cur.score>70?'high':'medium')+', from '+n+' correlated events.'; cites=cur.evidence.slice(0,2).map(e=>e.id); }
+      else if(/do|action|block|respond|fix|next/.test(l)){ a='RECOMMENDED ACTIONS\n'+cur.actionNames.map((x,i)=>(i+1)+'. '+x).join('\n')+'\n\nNothing runs until you approve it.'; cites=[]; }
+      else if(/who|attacker|ip|source/.test(l)){ a='SOURCE '+cur.src+' ('+cur.geo+')\nTactic: '+cur.tactic+'. First seen at '+cur.ts+' on '+cur.dst+'.'; cites=[cur.evidence[0].id]; }
+      else { a='SUMMARY\n'+cur.verdict+'\n\nRISK '+cur.score+'/100 ('+cur.sev.toLowerCase()+'). '+cur.mitre.join(', ')+'.'; cites=cur.evidence.slice(0,3).map(e=>e.id); }
+      const secs=Math.max(0.4,a.split(' ').length*1.3/tps).toFixed(1);
+      const put=(arr)=>this.setState({chats:{...this.state.chats,[id]:arr}});
+      put([...base,{role:'you',text:qs},{role:'sira',text:'',live:true,cites:[]}]);
+      this.setState({busy:true,draft:''});
+      let k=0;
+      this.timer=setInterval(()=>{
+        k+=Math.max(2,Math.round(tps/6)); const cc=this.state.chats[id]; const done=k>=a.length;
+        const last=done?{role:'sira',text:a,cites,meta:tn+' · '+secs+' s · '+n+' events read'}:{role:'sira',text:a.slice(0,k),live:true,cites:[]};
+        put([...cc.slice(0,-1),last]);
+        if(done){ clearInterval(this.timer); this.timer=null; this.setState({busy:false}); }
+      },45);
+    };
+    const prompts = ['Explain this','Is it real?','What should I do?','Who is behind it?'].map(p=>({label:p,go:()=>ask(p)}));
+    // attack flow
+    const SRC=[['203.0.113.47','RU'],['198.51.100.23','NL'],['203.0.113.9','CN'],['198.51.100.77','US'],['192.168.56.x','LAN lab']];
+    const SEN=[['web honeypot','Suricata + HTTP'],['lab network','Suricata + Zeek']];
+    const TAC=['Initial Access','Credential Access','Command & Control','Discovery'];
+    const sy=i=>40+i*55, ey=i=>105+i*125, ty=i=>40+i*73;
+    const hot=(a)=>a.id===sel;
+    const segs=[], dots=[];
+    all.forEach((a,idx)=>{ const j=((idx%3)-1)*6;
+      const d1='M210 '+(sy(a.si)+j)+' C315 '+(sy(a.si)+j)+' 315 '+(ey(a.ke)+j)+' 420 '+(ey(a.ke)+j);
+      const d2='M580 '+(ey(a.ke)+j)+' C685 '+(ey(a.ke)+j)+' 685 '+(ty(a.ti)+j)+' 790 '+(ty(a.ti)+j);
+      [d1,d2].forEach(d=>{ segs.push({d,c:a.sevFg,w:hot(a)?3:1.5,o:hot(a)?1:0.28,k:hot(a)?'flow':''}); if(hot(a)) dots.push({d}); });
+    });
+    const curA=cur, nodes=[];
+    SRC.forEach((s,i)=>nodes.push({x:20,y:sy(i)-20,w:190,b:curA.si===i?accent:'#33333A',tx:36,ty:sy(i)-2,sy:sy(i)+12,a:'start',l:s[0],s:s[1]}));
+    SEN.forEach((s,i)=>nodes.push({x:420,y:ey(i)-20,w:160,b:curA.ke===i?accent:'#33333A',tx:500,ty:ey(i)-2,sy:ey(i)+12,a:'middle',l:s[0],s:s[1]}));
+    TAC.forEach((s,i)=>nodes.push({x:790,y:ty(i)-20,w:190,b:curA.ti===i?accent:'#33333A',tx:806,ty:ty(i)+4,sy:ty(i)+4,a:'start',l:s,s:''}));
+    const ticks=Array.from({length:24},(_,i)=>({h:10+i*0.9,bg:i<Math.round(cur.score/100*24)?cur.sevFg:'#2A2A31'}));
+    return { accent, alerts, cur, tiers, msgs, prompts, segs, dots, nodes, ticks, count:alerts.length, empty:alerts.length===0, q:this.state.q, draft:this.state.draft, toast:this.state.toast, ram:(parseFloat(tier[1])+1.1).toFixed(1),
+      filter:(e)=>this.setState({q:e.target.value}), typing:(e)=>this.setState({draft:e.target.value}),
+      send:(e)=>{ e.preventDefault(); ask(this.state.draft); } };
+  }
+}
+</script>
+</body>
+</html>
